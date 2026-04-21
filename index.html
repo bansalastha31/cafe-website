@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Foodie Woodie</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>Foodie Woodie</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#order">Order</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-content">
+    <h2>Cafe Foodie Woodie</h2>
+    <p>Late night cravings? We got you 🔥</p>
+    <a href="#menu" class="btn">Explore Menu</a>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <h2>🔥 Bestsellers</h2>
+
+  <div class="menu-grid">
+
+    <div class="card">
+      <div>
+        <h3>Paneer Tikka Pizza</h3>
+        <p>Loaded with cheese & flavor</p>
+      </div>
+      <span>₹200</span>
+      <button onclick="addToCart('Paneer Tikka Pizza',200)">+</button>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>Cheese Burst Pizza</h3>
+        <p>Extra cheesy delight</p>
+      </div>
+      <span>₹190</span>
+      <button onclick="addToCart('Cheese Burst Pizza',190)">+</button>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>Paneer Burger</h3>
+        <p>Juicy & spicy</p>
+      </div>
+      <span>₹99</span>
+      <button onclick="addToCart('Paneer Burger',99)">+</button>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>Tadka Maggie</h3>
+        <p>Desi twist</p>
+      </div>
+      <span>₹100</span>
+      <button onclick="addToCart('Tadka Maggie',100)">+</button>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>Peri Peri Fries</h3>
+        <p>Crispy & spicy</p>
+      </div>
+      <span>₹100</span>
+      <button onclick="addToCart('Peri Peri Fries',100)">+</button>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>Cold Coffee</h3>
+        <p>Refreshing chill</p>
+      </div>
+      <span>₹80</span>
+      <button onclick="addToCart('Cold Coffee',80)">+</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2>✨ Our Vibes</h2>
+
+  <div class="gallery">
+    <img src="images/cafe.jpg">
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836">
+    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+    <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352">
+  </div>
+</section>
+
+<!-- CART -->
+<section id="cart">
+  <h2>🛒 Your Cart</h2>
+  <ul id="cart-items"></ul>
+  <h3>Total: ₹<span id="total">0</span></h3>
+
+  <button class="btn" onclick="checkout()">Order on WhatsApp</button>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <h2>📍 Visit Us</h2>
+
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3627.1424056060528!2d74.67418537514385!3d24.618776278087843!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39661711f002ca1d%3A0xd885fb68c81d7c95!2sCafe%20Foodie%20Woodie%20Nimbahera!5e0!3m2!1sen!2sin!4v1776760297990!5m2!1sen!2sin"
+  width="100%" height="300" style="border:0;" loading="lazy"></iframe>
+
+</section>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/919799321854" class="whatsapp">💬</a>
+
+<footer>
+  <p>© 2026 Cafe Foodie Woodie</p>
+</footer>
+
+<!-- SCRIPT -->
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+  cart.push({name, price});
+  total += price;
+
+  document.getElementById("total").innerText = total;
+
+  let li = document.createElement("li");
+  li.innerText = name + " - ₹" + price;
+  document.getElementById("cart-items").appendChild(li);
+}
+
+function checkout() {
+  let message = "Hello, I want to order:%0A";
+
+  cart.forEach(item => {
+    message += item.name + " - ₹" + item.price + "%0A";
+  });
+
+  message += "Total: ₹" + total;
+
+  window.open(`https://wa.me/919799321854?text=${message}`);
+}
+</script>
+
+</body>
+</html>
+<img src="images/cafe.jpg">
